@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HBA Store — Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.querySelector('.badge').textContent = `Cart (${count})`;
+    });
+  </script>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <header class="container nav">
+    <div class="brand"><img src="assets/logo.jpg" alt="HBA Logo" class="logo"> HBA Store</div>
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="badge">Cart (0)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <div class="small">New arrivals • Free shipping over $75</div>
+        <h1>Step into comfort — HBS Store's Top Picks</h1>
+        <p class="small">Classic sneakers, performance runners and smart casuals — handpicked for you.</p>
+        <div class="search">
+          <input type="search" placeholder="Search shoes, sizes or brands...">
+          <button class="btn">Search</button>
+        </div>
+        <div class="filters">
+          <span class="filter">Men</span>
+          <span class="filter">Women</span>
+          <span class="filter">Sneakers</span>
+          <span class="filter">Running</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="assets/shoes.png" alt="shoes" style="width:100%;border-radius:12px;">
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin-top:22px">Featured</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="assets/sneaker.avif" alt="Classic Sneaker">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between"><strong>Classic Sneaker</strong><span class="small">Sizes: 7-12</span></div>
+            <p class="small">Comfort sole • Lightweight</p>
+          </div>
+          <div class="price-row">
+            <div>$69</div>
+            <div style="display:flex;gap:8px"><a href="products.html" class="btn">View</a><button class="btn ghost">Add</button></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/roadrunner.webp" alt="Runner">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between"><strong>Road Runner</strong><span class="small">Sizes: 6-13</span></div>
+            <p class="small">Breathable mesh • Shock absorption</p>
+          </div>
+          <div class="price-row">
+            <div>$89</div>
+            <div style="display:flex;gap:8px"><a href="products.html" class="btn">View</a><button class="btn ghost">Add</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="footer">© <strong>HBA Store</strong> — Designed for small e‑commerce demo</div>
+  </main>
+  <script src="chatbot-data.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
+
+

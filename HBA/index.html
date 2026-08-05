@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HBA Store — Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <header class="container nav">
+    <div class="brand"><img src="assets/logo.jpg" alt="HBA Logo" class="logo"> HBA Store</div>
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="badge">Cart (0)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h1>Welcome Back</h1>
+          <p>Sign in to your HBA Store account</p>
+        </div>
+        <div class="error-message" id="errorMessage">
+          Invalid username or password. Please try again.
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required autofocus>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          </div>
+
+          <button type="submit" class="btn login-btn">Sign In</button>
+        </form>
+
+        <div class="login-footer">
+          <p class="small">Don't have an account? <a href="#">Sign up</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">© <strong>HBA Store</strong> — Designed for small e‑commerce demo</div>
+  </main>
+
+  <script>
+    // Update cart badge on load
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const badge = document.querySelector('.badge');
+      if (badge) {
+        badge.textContent = `Cart (${count})`;
+      }
+    });
+
+    // Handle login form submission
+    const loginForm = document.getElementById('loginForm');
+    const errorMessage = document.getElementById('errorMessage');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value.trim();
+
+      // Check if credentials match admin/admin
+      if (username === 'admin' && password === 'admin') {
+        // Store login state
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('username', username);
+        
+        // Redirect to home page
+        window.location.href = 'home.html';
+      } else {
+        // Show error message
+        errorMessage.classList.add('show');
+        
+        // Shake the inputs
+        usernameInput.style.animation = 'none';
+        passwordInput.style.animation = 'none';
+        setTimeout(() => {
+          usernameInput.style.animation = '';
+          passwordInput.style.animation = '';
+        }, 10);
+        
+        // Clear password field
+        passwordInput.value = '';
+        passwordInput.focus();
+        
+        // Hide error after 3 seconds
+        setTimeout(() => {
+          errorMessage.classList.remove('show');
+        }, 3000);
+      }
+    });
+
+    // Hide error on input
+    usernameInput.addEventListener('input', () => {
+      errorMessage.classList.remove('show');
+    });
+
+    passwordInput.addEventListener('input', () => {
+      errorMessage.classList.remove('show');
+    });
+  </script>
+  <script src="chatbot-data.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HBA Store — Products</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="products.css">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.querySelector('.badge').textContent = `Cart (${count})`;
+    });
+  </script>
+  <link rel="stylesheet" href="chatbot.css">
+</head>
+<body>
+  <header class="container nav">
+    <div class="brand"><img src="assets/logo.jpg" alt="HBA Logo" class="logo">HBA Store</div>
+    <nav class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="cart.html" class="badge">Cart (0)</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="products-hero">
+      <h1>All Products</h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <select class="filter" id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Sneakers">Sneakers</option>
+          <option value="Casual">Casual / Lifestyle</option>
+          <option value="Sports">Sports / Outdoor</option>
+          <option value="Formal">Formal / Dress Shoes</option>
+        </select>
+        <select class="filter" id="sortFilter">
+          <option value="">Sort: Popular</option>
+          <option value="low">Price: Low → High</option>
+          <option value="high">Price: High → Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:18px" id="productsGrid">
+      <!-- Sneakers Category -->
+      <article class="card" data-category="Sneakers" data-price="119" data-id="1" data-name="AeroFlex Runner">
+        <img src="assets/aeroflex-runner.avif" alt="AeroFlex Runner">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>AeroFlex Runner</strong><span class="small">In stock</span></div>
+          <p class="small">Lightweight • High performance</p>
+        </div>
+        <div class="price-row">
+          <div>$119</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="99" data-id="2" data-name="Urban Glide X">
+        <img src="assets/urban-glideX.webp" alt="Urban Glide X">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>Urban Glide X</strong><span class="small">In stock</span></div>
+          <p class="small">Street style • Responsive sole</p>
+        </div>
+        <div class="price-row">
+          <div>$99</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="139" data-id="3" data-name="Velocity Prime">
+        <img src="assets/velocity-prime.jpg" alt="Velocity Prime">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>Velocity Prime</strong><span class="small">In stock</span></div>
+          <p class="small">Speed optimized • Premium cushion</p>
+        </div>
+        <div class="price-row">
+          <div>$139</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="129" data-id="4" data-name="StreetWave 2.0">
+        <img src="assets/streetwave.webp" alt="StreetWave 2.0">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>StreetWave 2.0</strong><span class="small">Limited</span></div>
+          <p class="small">Bold design • Premium leather</p>
+        </div>
+        <div class="price-row">
+          <div>$129</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="149" data-id="5" data-name="NitroBoost Sprint">
+        <img src="assets/nitro-boost.jpg" alt="NitroBoost Sprint">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>NitroBoost Sprint</strong><span class="small">In stock</span></div>
+          <p class="small">Explosive comfort • Racing inspired</p>
+        </div>
+        <div class="price-row">
+          <div>$149</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="109" data-id="6" data-name="CloudStep Fusion">
+        <img src="assets/cloudstep.avif" alt="CloudStep Fusion">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>CloudStep Fusion</strong><span class="small">In stock</span></div>
+          <p class="small">Cloud-like comfort • Hybrid design</p>
+        </div>
+        <div class="price-row">
+          <div>$109</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="119" data-id="7" data-name="PulseFlow Trainer">
+        <img src="assets/pulse-flow.jpg" alt="PulseFlow Trainer">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>PulseFlow Trainer</strong><span class="small">In stock</span></div>
+          <p class="small">Energetic feel • Responsive cushion</p>
+        </div>
+        <div class="price-row">
+          <div>$119</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sneakers" data-price="159" data-id="8" data-name="HyperEdge Pro">
+        <img src="assets/hyperedge-pro.jpg" alt="HyperEdge Pro">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>HyperEdge Pro</strong><span class="small">In stock</span></div>
+          <p class="small">Sharp performance • Pro level tech</p>
+        </div>
+        <div class="price-row">
+          <div>$159</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <!-- Casual / Lifestyle Category -->
+      <article class="card" data-category="Casual" data-price="75" data-id="9" data-name="Classic WalkMate">
+        <img src="assets/walkmate.webp" alt="Classic WalkMate">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>Classic WalkMate</strong><span class="small">In stock</span></div>
+          <p class="small">All-day comfort • Timeless design</p>
+        </div>
+        <div class="price-row">
+          <div>$75</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Casual" data-price="85" data-id="10" data-name="RetroNova Low">
+        <img src="assets/retronova.webp" alt="RetroNova Low">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>RetroNova Low</strong><span class="small">In stock</span></div>
+          <p class="small">Vintage vibes • Modern comfort</p>
+        </div>
+        <div class="price-row">
+          <div>$85</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Casual" data-price="65" data-id="11" data-name="ComfortEase Slip-On">
+        <img src="assets/comfortease.jpeg" alt="ComfortEase Slip-On">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>ComfortEase Slip-On</strong><span class="small">In stock</span></div>
+          <p class="small">No laces • Easy wear</p>
+        </div>
+        <div class="price-row">
+          <div>$65</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Casual" data-price="79" data-id="12" data-name="MetroCraft Canvas">
+        <img src="assets/metrocraft.webp" alt="MetroCraft Canvas">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>MetroCraft Canvas</strong><span class="small">In stock</span></div>
+          <p class="small">Urban style • Canvas material</p>
+        </div>
+        <div class="price-row">
+          <div>$79</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Casual" data-price="69" data-id="13" data-name="SoftStep Lounge">
+        <img src="assets/softstep-lounge.jpg" alt="SoftStep Lounge">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>SoftStep Lounge</strong><span class="small">In stock</span></div>
+          <p class="small">Relaxed fit • Extra cushion</p>
+        </div>
+        <div class="price-row">
+          <div>$69</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Casual" data-price="89" data-id="14" data-name="Everyday FlexWear">
+        <img src="assets/flexwear.jpg" alt="Everyday FlexWear">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>Everyday FlexWear</strong><span class="small">In stock</span></div>
+          <p class="small">Flexible sole • Daily wear perfect</p>
+        </div>
+        <div class="price-row">
+          <div>$89</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <!-- Sports / Outdoor Category -->
+      <article class="card" data-category="Sports" data-price="129" data-id="15" data-name="TrailMaster Grip">
+        <img src="assets/trailmaster.webp" alt="TrailMaster Grip">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>TrailMaster Grip</strong><span class="small">In stock</span></div>
+          <p class="small">Trail ready • Superior grip</p>
+        </div>
+        <div class="price-row">
+          <div>$129</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sports" data-price="139" data-id="16" data-name="MountainForge Trek">
+        <img src="assets/mountainforge.webp" alt="MountainForge Trek">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>MountainForge Trek</strong><span class="small">In stock</span></div>
+          <p class="small">Mountain ready • Durable build</p>
+        </div>
+        <div class="price-row">
+          <div>$139</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sports" data-price="119" data-id="17" data-name="StormRunner Active">
+        <img src="assets/stormrunner.webp" alt="StormRunner Active">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>StormRunner Active</strong><span class="small">In stock</span></div>
+          <p class="small">Weather resistant • Active sport</p>
+        </div>
+        <div class="price-row">
+          <div>$119</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Sports" data-price="149" data-id="18" data-name="TerraGrip Explorer">
+        <img src="assets/terragrip.jpg" alt="TerraGrip Explorer">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>TerraGrip Explorer</strong><span class="small">In stock</span></div>
+          <p class="small">Exploration ready • Terrain grip</p>
+        </div>
+        <div class="price-row">
+          <div>$149</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <!-- Formal / Dress Shoes Category -->
+      <article class="card" data-category="Formal" data-price="169" data-id="19" data-name="EliteCraft Oxford">
+        <img src="assets/oxford.jpg" alt="EliteCraft Oxford">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>EliteCraft Oxford</strong><span class="small">In stock</span></div>
+          <p class="small">Premium leather • Business elegant</p>
+        </div>
+        <div class="price-row">
+          <div>$169</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+      <article class="card" data-category="Formal" data-price="179" data-id="20" data-name="RoyalLine Derby">
+        <img src="assets/royalline.jpg" alt="RoyalLine Derby">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between"><strong>RoyalLine Derby</strong><span class="small">Limited</span></div>
+          <p class="small">Refined elegance • Dress ready</p>
+        </div>
+        <div class="price-row">
+          <div>$179</div>
+          <div style="display:flex;gap:8px"><button class="btn ghost add-to-cart">Add</button></div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="footer">Browse securely • Fast delivery • HBS Store</div>
+  </main>
+
+  <script src="products.js"></script>
+  <script src="chatbot-data.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>
